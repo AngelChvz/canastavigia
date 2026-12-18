@@ -1,0 +1,20 @@
+# Dependencias y build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Variables de entorno y archivos locales
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+
+# Logs y scripts temporales de QA
+*.log
+analysis/_*.cjs
+analysis/_*.mjs
