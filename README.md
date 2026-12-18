@@ -2,11 +2,34 @@
 
 **Caso 4 · Monitoreo estacional de precios y volatilidad de la canasta básica**
 
+[![Sitio en vivo](https://img.shields.io/badge/sitio_en_vivo-GitHub_Pages-0E3B32?logo=github&logoColor=white)](https://angelchvz.github.io/canastavigia/)
+[![Deploy a GitHub Pages](https://github.com/AngelChvz/canastavigia/actions/workflows/deploy.yml/badge.svg)](https://github.com/AngelChvz/canastavigia/actions/workflows/deploy.yml)
+[![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![Vite 7](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Datos ODC-BY](https://img.shields.io/badge/datos-ODC--BY-E8A33D)](https://opendatacommons.org/licenses/by/)
+
 Aplicación web estática e interactiva que convierte **7,464 precios** del Mercado Modelo de Piura en una tipología de volatilidad para **51 productos** de la canasta básica. Es un micro-LMS de siete capítulos, sin backend ni autenticación: todo el análisis corre en el navegador a partir de un pipeline reproducible en Node.js.
 
 **[Abrir CanastaVigía en vivo](https://angelchvz.github.io/canastavigia/)** · **[Repositorio en GitHub](https://github.com/AngelChvz/canastavigia)**
 
 ![Portada de CanastaVigía](docs/preview.png)
+
+## Contenido
+
+- [El caso y la respuesta](#el-caso-y-la-respuesta)
+- [Recorrido del sitio](#recorrido-del-sitio)
+- [Metodología](#metodología)
+  - [1. Datos y calidad](#1-datos-y-calidad)
+  - [2. Features de volatilidad](#2-features-de-volatilidad)
+  - [3. Escenarios de outliers](#3-escenarios-de-outliers)
+  - [4. Algoritmos](#4-algoritmos)
+- [Stack y estructura](#stack-y-estructura)
+- [Reproducir localmente](#reproducir-localmente)
+- [Despliegue y verificación](#despliegue-y-verificación)
+- [Materiales descargables](#materiales-descargables)
+- [Limitaciones](#limitaciones)
+- [Fuente, licencia y autoría](#fuente-licencia-y-autoría)
 
 ## El caso y la respuesta
 
@@ -114,13 +137,20 @@ npm run preview   # sirve dist/ localmente
 
 El análisis es reproducible desde el CSV original en `data/raw/mimercado_dataset.csv`; no se necesita Python ni conexión a servicios externos.
 
-## Despliegue
+## Despliegue y verificación
 
 El push a `main` dispara `.github/workflows/deploy.yml`: instala con `npm ci`, ejecuta `npm run build` y publica `dist/` con las acciones oficiales de GitHub Pages. El sitio se sirve en:
 
 **https://angelchvz.github.io/canastavigia/**
 
 La navegación usa `HashRouter`, por lo que los enlaces directos como `https://angelchvz.github.io/canastavigia/#/clustering` funcionan sin configuración de servidor.
+
+Comprobaciones del proyecto:
+
+- `npm run build` compila TypeScript sin errores y genera el sitio estático en `dist/`.
+- `npm run analyze` reproduce los mismos resultados numéricos desde `data/raw/mimercado_dataset.csv` (solo cambia la marca de tiempo `meta.generatedAt`).
+- El workflow de GitHub Pages termina en verde y el sitio público sirve los assets del último build.
+- El sitio no requiere backend, base de datos ni variables de entorno: el progreso de lectura vive solo en `localStorage`.
 
 ## Materiales descargables
 
